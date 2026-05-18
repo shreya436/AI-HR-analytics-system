@@ -16,11 +16,9 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/employees', require('./routes/employees'));
 app.use('/api/ai', require('./routes/ai'));
 
-// Serve frontend in production
-app.use(express.static(path.join(__dirname, '../frontend/dist')));
-
-app.use((req, res) => {
-  res.sendFile(path.join(__dirname, '../frontend/dist', 'index.html'));
+// Default route
+app.get('/', (req, res) => {
+  res.send('AI-Based Employee Performance Analytics API is running!');
 });
 
 const PORT = process.env.PORT || 5000;
