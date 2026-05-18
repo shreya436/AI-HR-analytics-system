@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
+const path = require('path');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 require('dotenv').config();
 
@@ -15,9 +16,11 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/employees', require('./routes/employees'));
 app.use('/api/ai', require('./routes/ai'));
 
-// Default route
-app.get('/', (req, res) => {
-  res.send('AI-Based Employee Performance Analytics API is running!');
+// Serve frontend in production
+app.use(express.static(path.join(__dirname, '../frontend/dist')));
+
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/dist', 'index.html'));
 });
 
 const PORT = process.env.PORT || 5000;
